@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>知本溫泉公益馬拉松 10週年 ‧ 愛戀鐵團報抽獎</title>
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy2:#13294b;
+    --gold:#d4af37;
+    --gold-light:#f4d77a;
+    --cream:#f7f3e8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:radial-gradient(circle at 50% 0%,#1d3a63 0%,var(--navy) 45%,#05101f 100%);
+    color:var(--cream);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:18px 16px 40px;
+  }
+  header{text-align:center;margin-bottom:6px;}
+  .badge{
+    display:inline-block;
+    font-size:13px;letter-spacing:2px;
+    color:var(--navy);
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    padding:4px 14px;border-radius:20px;font-weight:700;
+    box-shadow:0 2px 8px rgba(212,175,55,.4);
+  }
+  h1{
+    font-size:21px;margin:12px 0 2px;font-weight:800;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{font-size:13px;opacity:.8;margin:0;}
+  .prize{
+    font-size:14px;margin:10px 0 0;color:var(--gold-light);font-weight:600;
+  }
+
+  .stage{
+    width:100%;max-width:440px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:22px;
+    padding:24px 18px;
+    margin-top:18px;
+    box-shadow:0 8px 30px rgba(0,0,0,.4);
+    text-align:center;
+  }
+  .roller{
+    font-size:84px;font-weight:900;line-height:1;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#fff,var(--gold-light));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    min-height:96px;display:flex;align-items:center;justify-content:center;
+    transition:transform .1s;
+  }
+  .roller.pulse{animation:pop .45s ease;}
+  @keyframes pop{0%{transform:scale(.4);opacity:0;}60%{transform:scale(1.2);}100%{transform:scale(1);opacity:1;}}
+  .label{font-size:14px;opacity:.75;margin-top:2px;letter-spacing:1px;}
+
+  .btn{
+    margin-top:20px;width:100%;
+    border:none;border-radius:16px;
+    padding:16px;font-size:19px;font-weight:800;letter-spacing:2px;
+    color:var(--navy);
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    box-shadow:0 4px 14px rgba(212,175,55,.45);
+    cursor:pointer;transition:transform .12s,opacity .2s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+  .btn.reset{
+    background:transparent;color:var(--gold-light);
+    border:1px solid rgba(212,175,55,.5);box-shadow:none;font-size:15px;
+    margin-top:10px;padding:12px;
+  }
+
+  .winners{
+    width:100%;max-width:440px;margin-top:22px;
+  }
+  .winners h2{
+    font-size:15px;letter-spacing:3px;text-align:center;
+    color:var(--gold-light);margin:0 0 12px;font-weight:700;
+  }
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .slot{
+    aspect-ratio:1/1.1;border-radius:14px;
+    background:rgba(255,255,255,.05);
+    border:1px dashed rgba(212,175,55,.3);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:900;font-size:24px;
+    color:rgba(255,255,255,.25);
+  }
+  .slot small{font-size:10px;font-weight:600;opacity:.6;margin-bottom:2px;letter-spacing:1px;}
+  .slot.filled{
+    background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.05));
+    border:1px solid var(--gold);
+    color:#fff;
+    animation:pop .45s ease;
+    box-shadow:0 4px 14px rgba(212,175,55,.3);
+  }
+  .slot.filled small{color:var(--gold-light);opacity:1;}
+
+  footer{margin-top:26px;font-size:11px;opacity:.5;text-align:center;line-height:1.6;}
+
+  .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px;}
+</style>
+</head>
+<body>
+  <header>
+    <span class="badge">慶祝十週年 ‧ 特別加碼</span>
+    <h1>知本溫泉公益馬拉松</h1>
+    <p class="sub">愛戀鐵專屬 ‧ 團報好禮抽獎</p>
+    <p class="prize">🏅 精緻獎牌收納盒 × 5 名</p>
+  </header>
+
+  <section class="stage">
+    <div id="roller" class="roller">--</div>
+    <div class="label" id="rollerLabel">準備抽出第 1 位幸運兒</div>
+    <button id="drawBtn" class="btn">開始抽籤</button>
+    <button id="resetBtn" class="btn reset">重新抽籤</button>
+  </section>
+
+  <section class="winners">
+    <h2>中 獎 名 單</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    共 113 位團報夥伴參與 ‧ 號碼 1～113<br>
+    感謝愛戀鐵夥伴長久支持 ‧ 知本溫泉公益馬拉松
+  </footer>
+
+<script>
+  const TOTAL = 113;
+  const WINNERS = 5;
+  const roller = document.getElementById('roller');
+  const rollerLabel = document.getElementById('rollerLabel');
+  const drawBtn = document.getElementById('drawBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const grid = document.getElementById('grid');
+
+  let drawn = [];      // 已抽出號碼
+  let rolling = false;
+
+  function buildGrid(){
+    grid.innerHTML = '';
+    for(let i=0;i<WINNERS;i++){
+      const d = document.createElement('div');
+      d.className = 'slot';
+      d.id = 'slot'+i;
+      d.innerHTML = '<small>第 '+(i+1)+' 名</small><span>?</span>';
+      grid.appendChild(d);
+    }
+  }
+  buildGrid();
+
+  // 取得不重複的隨機號碼
+  function pickNumber(){
+    const pool = [];
+    for(let n=1;n<=TOTAL;n++){ if(!drawn.includes(n)) pool.push(n); }
+    const idx = Math.floor(Math.random()*pool.length);
+    return pool[idx];
+  }
+
+  function fmt(n){ return String(n).padStart(2,'0'); }
+
+  function draw(){
+    if(rolling) return;
+    if(drawn.length >= WINNERS) return;
+    rolling = true;
+    drawBtn.disabled = true;
+    resetBtn.disabled = true;
+
+    const result = pickNumber();
+    const position = drawn.length; // 0-based
+    rollerLabel.textContent = '正在抽出第 '+(position+1)+' 位…';
+
+    const start = Date.now();
+    const duration = 2200;
+    const tick = ()=>{
+      const elapsed = Date.now() - start;
+      const t = elapsed / duration;
+      // 顯示隨機跳動數字
+      roller.textContent = fmt(Math.floor(Math.random()*TOTAL)+1);
+      if(t < 1){
+        // 越接近結束跳動越慢
+        const delay = 40 + t*t*220;
+        setTimeout(tick, delay);
+      }else{
+        finish(result, position);
+      }
+    };
+    tick();
+  }
+
+  function finish(result, position){
+    drawn.push(result);
+    roller.textContent = fmt(result);
+    roller.classList.remove('pulse'); void roller.offsetWidth; roller.classList.add('pulse');
+
+    const slot = document.getElementById('slot'+position);
+    slot.classList.add('filled');
+    slot.querySelector('span').textContent = fmt(result);
+
+    burst();
+
+    rolling = false;
+    resetBtn.disabled = false;
+
+    if(drawn.length >= WINNERS){
+      rollerLabel.textContent = '🎉 5 位中獎者全部抽出！恭喜！';
+      drawBtn.textContent = '已抽完';
+      drawBtn.disabled = true;
+    }else{
+      drawBtn.disabled = false;
+      drawBtn.textContent = '抽出第 '+(drawn.length+1)+' 位';
+      rollerLabel.textContent = '準備抽出第 '+(drawn.length+1)+' 位幸運兒';
+    }
+  }
+
+  function reset(){
+    if(rolling) return;
+    drawn = [];
+    buildGrid();
+    roller.textContent = '--';
+    rollerLabel.textContent = '準備抽出第 1 位幸運兒';
+    drawBtn.disabled = false;
+    drawBtn.textContent = '開始抽籤';
+  }
+
+  // 彩帶效果
+  function burst(){
+    const colors = ['#d4af37','#f4d77a','#ffffff','#1d3a63'];
+    for(let i=0;i<40;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random()*100+'vw';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.transform = 'rotate('+Math.random()*360+'deg)';
+      document.body.appendChild(c);
+      const fall = 1200 + Math.random()*1200;
+      c.animate([
+        {top:'-10px',opacity:1},
+        {top:'100vh',opacity:.9}
+      ],{duration:fall,easing:'cubic-bezier(.3,.6,.7,1)'});
+      setTimeout(()=>c.remove(), fall);
+    }
+  }
+
+  drawBtn.addEventListener('click', draw);
+  resetBtn.addEventListener('click', reset);
+</script>
+</body>
+</html>
